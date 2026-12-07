@@ -1,0 +1,88 @@
+.cmp.is-3d {
+  --page: #070d1a;
+  --panel: #111c2c;
+  --muted: #a8b4c9;
+}
+[data-theme='light'] .cmp.is-3d {
+  --page: #e4e5dc;
+  --panel: #f4f4ef;
+  --muted: #4a5040;
+}
+.is-3d .cmp-page { align-content: start; }
+.is-3d .cmp-head h1 { font-size: clamp(30px, 4.2vw, 60px); }
+.is-3d .cmp-stages button { min-height: clamp(54px, 9vh, 84px); }
+.is-3d .cmp-art { width: clamp(48px, 8vh, 86px); }
+.cmp-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.cmp-nav a, .compare3d-camera button, .compare3d-parts button {
+  display: inline-block;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+}
+.cmp-nav a:hover, .compare3d-camera button:hover, .compare3d-parts button:hover { border-color: var(--before); text-decoration: none; }
+
+.compare3d { display: grid; gap: 8px; }
+.compare3d-layer { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; min-height: 38px; }
+.compare3d-layer label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.compare3d-layer select {
+  min-height: 34px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+}
+.compare3d-layer p { margin: 0; color: var(--muted); font-size: 13px; }
+.compare3d-layer strong { color: var(--ink); }
+.compare3d-stage {
+  --stage-glow: #16273a;
+  --stage-sky: #0b1422;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(280px, 48vh, 570px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 25% 56%, var(--stage-glow) 0%, transparent 43%),
+    radial-gradient(ellipse at 75% 56%, var(--stage-glow) 0%, transparent 43%),
+    var(--stage-sky);
+}
+.compare3d-stage.is-stage-2 { --stage-glow: #1d3443; --stage-sky: #112131; }
+[data-theme='light'] .compare3d-stage {
+  --stage-glow: #f4f2e8;
+  --stage-sky: #d3d9d5;
+}
+[data-theme='light'] .compare3d-stage.is-stage-2 { --stage-glow: #fbf6e8; --stage-sky: #dae4df; }
+.compare3d-stage::after { content: ''; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid var(--line); pointer-events: none; }
+.compare3d-titles, .compare3d-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
+.compare3d-titles { position: absolute; z-index: 1; inset: 0; pointer-events: none; text-align: center; }
+.compare3d-title { justify-self: center; align-self: start; padding: 8px 12px; font-size: clamp(13px, 2vw, 20px); }
+.compare3d-title.is-before { color: var(--before); }
+.compare3d-title.is-after { color: var(--after); }
+.compare3d-canvas { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+.compare3d-canvas:focus-visible { outline-offset: -3px; }
+.compare3d-canvas:active { cursor: grabbing; }
+.compare3d-loading { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; padding: 12px; text-align: center; }
+.compare3d-context .cmp-message { margin: 0; }
+.compare3d-context > section { padding: 0 8px; }
+.compare3d-parts { color: var(--muted); font-size: 13px; }
+.compare3d-parts summary { width: fit-content; margin: auto; padding: 7px 0; cursor: pointer; }
+.compare3d-parts div { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding-bottom: 6px; }
+.compare3d-parts button[aria-pressed='true'] { border-color: var(--before); background: var(--panel); }
+.compare3d-camera { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 13px; }
+.compare3d-camera p { margin: 0; }
+
+@media (max-width: 620px) {
+  .cmp .cmp-head__links { position: static; }
+  .cmp .cmp-head__side { flex-wrap: wrap; gap: 8px; }
+  .compare3d-stage {
+    height: clamp(380px, 108vw, 510px);
+    background: radial-gradient(ellipse at 50% 25%, var(--stage-glow) 0%, transparent 41%),
+      radial-gradient(ellipse at 50% 75%, var(--stage-glow) 0%, transparent 41%), var(--stage-sky);
+  }
+  .compare3d-stage::after { inset: 50% 0 auto; border: 0; border-top: 1px solid var(--line); }
+  .compare3d-titles { grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+}
